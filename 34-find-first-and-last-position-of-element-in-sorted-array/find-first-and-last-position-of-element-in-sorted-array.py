@@ -1,21 +1,42 @@
 class Solution(object):
     def searchRange(self, nums, target):
-        """
-        :type nums: List[int]
-        :type target: int
-        :rtype: List[int]
-        """
-        first = -1
-        last = -1
+
         n = len(nums)
-        
-        for  i in range(0,n):
-            if nums[i] == target:
-                if first == -1:
-                    first = i
-                
-                last = i
-        return [first,last]
-                    
-                
-        
+
+        # First Occurrence
+        low = 0
+        high = n - 1
+        first = -1
+
+        while low <= high:
+            mid = (low + high) // 2
+
+            if nums[mid] == target:
+                first = mid
+                high = mid - 1
+
+            elif nums[mid] > target:
+                high = mid - 1
+
+            else:
+                low = mid + 1
+
+        # Last Occurrence
+        low = 0
+        high = n - 1
+        last = -1
+
+        while low <= high:
+            mid = (low + high) // 2
+
+            if nums[mid] == target:
+                last = mid
+                low = mid + 1
+
+            elif nums[mid] > target:
+                high = mid - 1
+
+            else:
+                low = mid + 1
+
+        return [first, last]
